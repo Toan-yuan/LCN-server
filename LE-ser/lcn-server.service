@@ -1,0 +1,14 @@
+[Unit]
+Description=LCN Remote Desktop Server
+After=display-manager.service
+Wants=display-manager.service
+
+[Service]
+Type=simple
+ExecStart=/home/tssz/Code/LE-ser/target/release/lcn-server
+Environment=RUST_LOG=lcn_server=info
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

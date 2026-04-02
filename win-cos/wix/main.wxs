@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+    <Product
+        Id="*"
+        Name="LCN-Viewer"
+        Language="1033"
+        Version="0.1.0.0"
+        Manufacturer="LCN Team"
+        UpgradeCode="B2C3D4E5-F6A7-8901-BCDE-F23456789012">
+
+        <Package
+            InstallerVersion="200"
+            Compressed="yes"
+            InstallScope="perMachine"
+            Description="LAN Remote Desktop - Viewer Client"
+            Comments="LCN-Viewer Installer" />
+
+        <MajorUpgrade
+            DowngradeErrorMessage="A newer version of LCN-Viewer is already installed." />
+
+        <MediaTemplate EmbedCab="yes" />
+
+        <Feature Id="ProductFeature" Title="LCN-Viewer" Level="1">
+            <ComponentGroupRef Id="ProductComponents" />
+            <ComponentRef Id="ApplicationShortcut" />
+        </Feature>
+
+        <Directory Id="TARGETDIR" Name="SourceDir">
+            <Directory Id="ProgramFilesFolder">
+                <Directory Id="INSTALLFOLDER" Name="LCN-Viewer" />
+            </Directory>
+            <Directory Id="ProgramMenuFolder">
+                <Directory Id="ApplicationProgramsFolder" Name="LCN-Viewer" />
+            </Directory>
+        </Directory>
+
+        <DirectoryRef Id="ApplicationProgramsFolder">
+            <Component Id="ApplicationShortcut" Guid="D4E5F6A7-B8C9-0123-DEFA-234567890123">
+                <Shortcut Id="ApplicationStartMenuShortcut"
+                    Name="LCN-Viewer"
+                    Description="LAN Remote Desktop Viewer"
+                    Target="[#lcn_viewer_exe]"
+                    WorkingDirectory="INSTALLFOLDER" />
+                <RemoveFolder Id="CleanUpShortCut"
+                    Directory="ApplicationProgramsFolder"
+                    On="uninstall" />
+                <RegistryValue
+                    Root="HKCU"
+                    Key="Software\LCN-Viewer"
+                    Name="installed"
+                    Type="integer"
+                    Value="1"
+                    KeyPath="yes" />
+            </Component>
+        </DirectoryRef>
+
+        <ComponentGroup Id="ProductComponents" Directory="INSTALLFOLDER">
+            <Component Id="lcn_viewer_binary" Guid="E5F6A7B8-C9D0-1234-EFAB-345678901234">
+                <File Id="lcn_viewer_exe"
+                    Name="lcn-viewer.exe"
+                    Source="target\release\lcn-viewer.exe"
+                    KeyPath="yes" />
+            </Component>
+        </ComponentGroup>
+    </Product>
+</Wix>
